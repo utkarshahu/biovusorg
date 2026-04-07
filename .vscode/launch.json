@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-BiovusApplication<biovus>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.biovus.biovus.BiovusApplication",
+            "projectName": "biovus",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
