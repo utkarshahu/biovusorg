@@ -453,11 +453,13 @@ import * as THREE from 'three';
         if (btnOwnerPortal && ownerModal) {
             btnOwnerPortal.addEventListener('click', () => {
                 ownerModal.classList.add('active');
+                console.log("")
             });
             btnCancel.addEventListener('click', () => {
                 ownerModal.classList.remove('active');
                 ownerForm.reset();
                 uploadedImageUrl = '';
+                console.log("btn cancel is working")
                 document.querySelector('#file-drop p').textContent = 'Drop your image here, or click to browse';
             });
         }
@@ -561,10 +563,7 @@ async function loadProducts() {
                     <div class="cc-tags">
                         ${product.categoryTag.map(tag => `<span>${tag}</span>`).join('')}
                     </div>
-                    <div class="cc-actions">
-                        <button class="btn-primary">Inquire for Specs</button>
-                        <button class="btn-icon">Icon</button>
-                    </div>
+                    
                 </div>
             `;
 
@@ -700,3 +699,51 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+
+    
+// client side form
+const clientForm = document.getElementById("client-form");
+
+if (clientForm) {
+    clientForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const data = {
+            name: document.getElementById("client-name").value,
+            companyName: document.getElementById("client-company").value,
+            email: document.getElementById("client-email").value,
+            phone: document.getElementById("client-phone").value,
+            subject: document.getElementById("client-subject").value,
+            message: document.getElementById("client-message").value
+        };
+
+        console.table(data);
+
+        try {
+            const response = await fetch("http://localhost:8080/client/create", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                alert("Form submitted successfully ✅");
+                clientForm.reset();
+            } else {
+                alert("Something went wrong ❌");
+            }
+        } catch (err) {
+            console.error(err);
+            alert("Server error 🚨");
+        }
+    });
+}
+const clientCancel = document.getElementById("client-cancel");
+
+if (clientCancel) {
+    clientCancel.addEventListener("click", () => {
+        clientForm.reset();
+    });
+}

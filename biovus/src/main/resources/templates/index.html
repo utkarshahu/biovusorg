@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biovus - Precision Biolab Equipment</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
@@ -21,7 +21,7 @@
 
     <!-- Navigation -->
     <nav>
-        <img src="/images/biovus-logo.png" alt="Biovus Logo" class="nav-logo">
+        <img src="/static/images/biovusLogo.png" alt="Biovus Logo" class="nav-logo">
 
         <ul class="nav-links">
             <li><a href="#about">About Us</a></li>
@@ -41,7 +41,7 @@
                 style="background:var(--bg); color:var(--text); border:1px solid var(--border);">Owner's Portal</button>
         </div>
     </nav>
-
+    
     <!-- Hero -->
     <section id="hero">
         <p class="hero-eyebrow">Bioscience Instruments Rooted in Nature</p>
@@ -83,28 +83,28 @@
             <p class="partners-label">Partnered With Global Innovators</p>
             <div class="marquee-wrap">
                 <div class="marquee-content">
-                    <img src="images/Borosil_Logo.svg.png" class="partner-logo" alt="Borosil">
-                    <img src="images/ECH-Logo.webp" class="partner-logo" alt="ECH">
-                    <img src="images/Elvatech-Logo.webp" class="partner-logo" alt="Elvatech">
-                    <img src="images/Thermo_Fisher_Scientific_logo.svg.webp" class="partner-logo" alt="ThermoFisher">
-                    <img src="images/avantor logo.jpg" class="partner-logo" alt="Avantor">
-                    <img src="images/foss_logo.jpg" class="partner-logo" alt="FOSS">
-                    <img src="images/labitron.webp" class="partner-logo" alt="Labtron">
-                    <img src="images/magritek-spinsolve-logo.webp" class="partner-logo" alt="Magritek">
-                    <img src="images/preme-gear-logo.webp" class="partner-logo" alt="PermeGear">
-                    <img src="images/pro lab india logo.jpg" class="partner-logo" alt="ProLab India">
+                    <img src="/images/BorosilLogo.svg.png" class="partner-logo" alt="Borosil">
+                    <img src="/images/ECHLogo.webp" class="partner-logo" alt="ECH">
+                    <img src="/images/ElvatechLogo.webp" class="partner-logo" alt="Elvatech">
+                    <img src="/images/ThermoFisherScientificLogo.svg.webp" class="partner-logo" alt="ThermoFisher">
+                    <img src="/images/avantorLogo.jpg" class="partner-logo" alt="Avantor">
+                    <img src="/images/fossLogo.jpg" class="partner-logo" alt="FOSS">
+                    <img src="/images/labitron.webp" class="partner-logo" alt="Labtron">
+                    <img src="/images/magritekspinsolveLogo.webp" class="partner-logo" alt="Magritek">
+                    <img src="/images/premegearLogo.webp" class="partner-logo" alt="PermeGear">
+                    <img src="/images/prolabindiaLogo.jpg" class="partner-logo" alt="ProLab India">
                 </div>
                 <div class="marquee-content" aria-hidden="true">
-                    <img src="images/Borosil_Logo.svg.png" class="partner-logo" alt="Borosil">
-                    <img src="images/ECH-Logo.webp" class="partner-logo" alt="ECH">
-                    <img src="images/Elvatech-Logo.webp" class="partner-logo" alt="Elvatech">
-                    <img src="images/Thermo_Fisher_Scientific_logo.svg.webp" class="partner-logo" alt="ThermoFisher">
-                    <img src="images/avantor logo.jpg" class="partner-logo" alt="Avantor">
-                    <img src="images/foss_logo.jpg" class="partner-logo" alt="FOSS">
-                    <img src="images/labitron.webp" class="partner-logo" alt="Labtron">
-                    <img src="images/magritek-spinsolve-logo.webp" class="partner-logo" alt="Magritek">
-                    <img src="images/preme-gear-logo.webp" class="partner-logo" alt="PermeGear">
-                    <img src="images/pro lab india logo.jpg" class="partner-logo" alt="ProLab India">
+                    <img src="/images/BorosilLogo.svg.png" class="partner-logo" alt="Borosil">
+                    <img src="/images/ECHLogo.webp" class="partner-logo" alt="ECH">
+                    <img src="/images/ElvatechLogo.webp" class="partner-logo" alt="Elvatech">
+                    <img src="/images/ThermoFisherScientificLogo.svg.webp" class="partner-logo" alt="ThermoFisher">
+                    <img src="/images/avantorLogo.jpg" class="partner-logo" alt="Avantor">
+                    <img src="/images/fossLogo.jpg" class="partner-logo" alt="FOSS">
+                    <img src="/images/labitron.webp" class="partner-logo" alt="Labtron">
+                    <img src="/images/magritekspinsolveLogo.webp" class="partner-logo" alt="Magritek">
+                    <img src="/images/premegearLogo.webp" class="partner-logo" alt="PermeGear">
+                    <img src="/images/prolabindiaLogo.jpg" class="partner-logo" alt="ProLab India">
                 </div>
             </div>
         </div>
@@ -282,11 +282,9 @@
                 </select>
             </div>
 
-            <div class="catalog-grid" id="catalog-grid">
+            <div class="catalog-grid" id="catalog-grid"> </div>
     <!-- Products will be dynamically inserted here -->
-</div>
 
-        </div>
     </section>
 
     <!-- Contact -->
@@ -379,7 +377,7 @@
 
     <div class="form-actions">
         <button type="submit" class="btn-submit">Add Equipment</button>
-        <button type="button" class="btn-cancel" id="btn-cancel">Cancel</button>
+        <button type="button" id="btn-cancel" class="btn-cancel" >Cancel</button>
     </div>
 </form>
 
@@ -387,11 +385,63 @@
         </div>
     </div>
 
+    <!-- Client Form -->
+    <div class="client">
+        <div class="client-inner">
+
+            <h2 class="client-headline">
+                LET'S CONNECT
+            </h2>
+
+
+
+
+             <form id="client-form">
+
+    <div class="form-row">
+        <div style="flex:1;">
+            <label class="client-label" for="client-name">Full Name *</label>
+            <input type="text" class="client-input" id="client-name" required>
+        </div>
+
+        <div style="flex:1;">
+            <label class="client-label" for="client-company">Company *</label>
+            <input type="text" class="client-input" id="client-company" required>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div style="flex:1;">
+            <label class="client-label" for="client-email">Email *</label>
+            <input type="email" class="client-input" id="client-email" required>
+        </div>
+
+        <div style="flex:1;">
+            <label class="client-label" for="client-phone">Phone *</label>
+            <input type="tel" class="client-input" id="client-phone" required>
+        </div>
+    </div>
+
+    <label class="client-label" for="client-subject">Subject *</label>
+    <input type="text" class="client-input" id="client-subject" required>
+
+    <label class="client-label" for="client-message">Message</label>
+    <textarea class="client-input" id="client-message"></textarea>
+
+    <div class="form-actions">
+        <button type="submit" class="btn-submit">Submit</button>
+        <button type="button" class="btn-cancel" id="client-cancel">Cancel</button>
+    </div>
+
+</form>
+        </div>
+    </div>
+
 
     <!-- Footer -->
     <footer>
         <div class="footer-inner">
-            <img src="images/biovus-logo.png" alt="Biovus Logo" class="footer-logo">
+            <img src="/images/biovusLogo.png" alt="Biovus Logo" class="footer-logo">
             <span class="footer-copy">(c) 2026 Biovus Instruments GmbH. All rights reserved.</span>
             <ul class="footer-links">
                 <li><a href="#">Privacy</a></li>
@@ -403,14 +453,14 @@
 
     <script type="importmap">
 {
-  "imports": {
+    "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-  }
+    }
 }
 </script>
-
-    <script type="module" src="main.js"></script>
+    
+    <script type="module" src="/main.js"></script>
 </body>
 
 </html>

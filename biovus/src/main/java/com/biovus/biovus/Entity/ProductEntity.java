@@ -22,6 +22,8 @@ public class ProductEntity {
     private Long id;
 
     private String productName;
+    @Lob
+    @Column(columnDefinition = "TEXT")
     private String description;
     private String model;
     private String category;
